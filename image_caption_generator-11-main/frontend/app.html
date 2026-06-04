@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VisionAI - Generate Caption</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Space+Grotesk:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="app-container">
+        <h1 class="app-header">✨ GENERATE MAGIC ✨</h1>
+
+        <button class="back-button" onclick="navigateToHome()">← BACK TO HOME</button>
+
+        <hr>
+
+        <!-- Input Method Selection -->
+        <div class="input-selector">
+            <label class="radio-option">
+                <input type="radio" name="inputMethod" value="upload" checked onchange="toggleInputMethod()">
+                <span> Upload Image</span>
+            </label>
+            <label class="radio-option">
+                <input type="radio" name="inputMethod" value="url" onchange="toggleInputMethod()">
+                <span> Image URL</span>
+            </label>
+        </div>
+
+        <!-- Upload Section -->
+        <div id="uploadSection" class="input-section">
+            <div class="file-upload-area" id="dropZone">
+                <input type="file" id="fileInput" accept="image/*" onchange="handleFileSelect(event)"
+                    style="display: none;">
+                <p>Drop your image here or click to browse</p>
+                <button onclick="document.getElementById('fileInput').click()">Choose File</button>
+            </div>
+        </div>
+
+        <!-- URL Section -->
+        <div id="urlSection" class="input-section" style="display: none;">
+            <input type="text" id="imageUrl" placeholder="Paste your image URL here" class="url-input">
+            <button onclick="loadImageFromUrl()">Load Image</button>
+        </div>
+
+        <!-- Image Preview -->
+        <div id="previewSection" style="display: none;">
+            <h3> Image Preview</h3>
+            <img id="previewImage" alt="Preview">
+
+            <hr>
+
+            <div class="generate-button-container">
+                <button class="generate-button" onclick="generateCaption()">✨ GENERATE CAPTION</button>
+            </div>
+        </div>
+
+        <!-- Loading Spinner -->
+        <div id="loadingSpinner" style="display: none;">
+            <div class="spinner"></div>
+            <p> Analyzing pixels...</p>
+        </div>
+
+        <!-- Caption Result -->
+        <div id="captionResult" style="display: none;">
+            <div class="caption-box">
+                <p id="captionText"></p>
+            </div>
+        </div>
+
+        <!-- Error Message -->
+        <div id="errorMessage" style="display: none;" class="error-box">
+            <p id="errorText"></p>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
